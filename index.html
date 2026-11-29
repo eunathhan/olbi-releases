@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kobi — seu assistente no Windows</title>
+<meta name="description" content="Kobi: assistente para Windows que entende sua voz, organiza tarefas e lembretes e toca suas músicas. A inteligência roda no seu PC.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #0b0d12; --card: #141821; --line: #232a37; --fg: #eef1f7; --dim: #a3acbd;
+    --acc: #0A84FF; --acc2: #5E5CE6; --ok: #30D158;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f7fb; --card: #ffffff; --line: #e2e6ee; --fg: #121620; --dim: #566074; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 48px 16px 64px; }
+  .hero { display: grid; grid-template-columns: 140px 1fr; gap: 28px; align-items: center; }
+  .hero img { width: 140px; height: 140px; border-radius: 32px; box-shadow: 0 18px 50px rgba(10,132,255,.35); }
+  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -.02em; }
+  .lead { color: var(--dim); font-size: 19px; margin: 0 0 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 14px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px;
+    background: linear-gradient(135deg, var(--acc), var(--acc2)); box-shadow: 0 10px 30px rgba(10,132,255,.35); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+  .sub { color: var(--dim); font-size: 14px; margin-top: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 44px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .card b { display: block; font-size: 17px; margin-bottom: 6px; }
+  .card span { color: var(--dim); font-size: 15px; }
+  h2 { font-size: 24px; margin: 44px 0 14px; }
+  ol { padding-left: 22px; } li { margin: 8px 0; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--acc); border-radius: 12px; padding: 16px 18px; color: var(--dim); }
+  .note b { color: var(--fg); }
+  code { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 14px; }
+  footer { color: var(--dim); font-size: 13px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 18px; }
+  footer a { color: var(--dim); }
+  @media (max-width: 560px) { .hero { grid-template-columns: 1fr; text-align: center; } .hero img { margin: 0 auto; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img src="icon.png" alt="Kobi" width="140" height="140">
+    <div>
+      <h1>Kobi, o assistente que mora no seu PC</h1>
+      <p class="lead">Fale com ele, peça uma música, crie tarefas e lembretes. A inteligência roda no seu computador: sem conta, sem chave, sem mensalidade.</p>
+      <a class="btn" id="download" href="https://github.com/eunathhan/kobi-releases/releases/latest/download/Kobi-Setup.exe">⬇ Baixar para Windows</a>
+      <div class="sub">Windows 10 ou 11, 64 bits · grátis</div>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="O que o Kobi faz">
+    <div class="card"><b>🎙️ Entende sua voz</b><span>Reconhecimento de voz em português, direto no PC. Ele responde falando.</span></div>
+    <div class="card"><b>🎵 Toca suas músicas</b><span>"Kobi, toca Evidências no Spotify." Controla play, pausa e volume.</span></div>
+    <div class="card"><b>✅ Organiza seu dia</b><span>Tarefas, lembretes com alarme, timers e hábitos, pelo entalho no topo da tela.</span></div>
+    <div class="card"><b>🔒 Fica no seu PC</b><span>A IA roda localmente. Suas conversas e tarefas não saem do computador.</span></div>
+  </section>
+
+  <h2>Como instalar</h2>
+  <ol>
+    <li>Clique em <b>Baixar para Windows</b> e abra o arquivo <code>Kobi-Setup.exe</code>.</li>
+    <li>O Kobi instala sozinho e já abre. Ele também passa a iniciar junto com o Windows e fica no ícone ao lado do relógio.</li>
+    <li>Na primeira vez, o Kobi baixa o cérebro dele (cerca de 3 GB). Deixe o PC ligado na internet por alguns minutos — é uma vez só.</li>
+  </ol>
+
+  <div class="note">
+    <b>O Windows pode mostrar "O Windows protegeu o computador".</b> Isso acontece com programas novos ainda sem assinatura digital.
+    Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.
+  </div>
+
+  <h2>Requisitos</h2>
+  <ul>
+    <li>Windows 10 ou 11 (64 bits)</li>
+    <li>8 GB de memória RAM (recomendado)</li>
+    <li>5 GB livres no disco</li>
+    <li>Internet na primeira abertura (para baixar o cérebro)</li>
+  </ul>
+
+  <footer>
+    Kobi inclui o <a href="https://github.com/ollama/ollama">Ollama</a> (MIT), o modelo <a href="https://ollama.com/library/qwen3.5">Qwen 3.5</a> (Apache 2.0),
+    o <a href="https://github.com/rhasspy/piper">Piper</a> e o <a href="https://alphacephei.com/vosk">Vosk</a>. As licenças ficam na pasta de instalação.
+  </footer>
+</main>
+</body>
+</html>
